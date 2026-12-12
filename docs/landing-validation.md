@@ -30,7 +30,7 @@ Validated September 5, 2026. Nicolas selected Golden Hour and authorized shippin
 - Cloudflare account access and GitHub deployment secrets are configured. Hosted
   verification follows the main-branch deployment; see GitHub Actions for its result.
 
-The repeatable browser check is [.agents/tools/check-landing.js](../.agents/tools/check-landing.js).
+The repeatable browser check is [.agents/tools/check-landing.js](https://github.com/NicL9923/wild-flowers-ranch/blob/668665b/.agents/tools/check-landing.js).
 Open the deployed or local origin before running it. Screenshots are saved locally
 in .playwright-cli/. Historical concept validation follows below.
 

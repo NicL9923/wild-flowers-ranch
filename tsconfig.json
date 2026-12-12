@@ -12,5 +12,5 @@
     "noUncheckedSideEffectImports": true,
     "skipLibCheck": true
   },
-  "include": ["src"]
+  "include": ["src", "scripts", "browser", "*.config.ts"]
 }

@@ -1,0 +1,16 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "semi": false,
+  "singleQuote": true,
+  "printWidth": 100,
+  "sortPackageJson": false,
+  "sortImports": {
+    "groups": ["react", "reactdom", ["builtin", "external"], ["parent", "sibling", "index"]],
+    "customGroups": [
+      { "groupName": "react", "elementNamePattern": ["react"] },
+      { "groupName": "reactdom", "elementNamePattern": ["react-dom", "react-dom/**"] }
+    ],
+    "newlinesBetween": true
+  },
+  "ignorePatterns": ["design/**", "package-lock.json"]
+}

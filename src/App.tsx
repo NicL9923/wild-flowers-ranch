@@ -1,37 +1,10 @@
-import { type PointerEvent, useEffect, useState } from 'react'
+import { useState } from 'react'
+
+import { useSceneMotion } from './useSceneMotion'
 
 export default function App() {
   const [night, setNight] = useState(false)
-  const [manuallyPaused, setManuallyPaused] = useState(false)
-  const [reducedMotion, setReducedMotion] = useState(
-    () => window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-  )
-  const paused = manuallyPaused || reducedMotion
-
-  useEffect(() => {
-    const query = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const update = (event: MediaQueryListEvent) => setReducedMotion(event.matches)
-    query.addEventListener('change', update)
-    return () => query.removeEventListener('change', update)
-  }, [])
-
-  function resetScene(event: PointerEvent<HTMLElement>) {
-    event.currentTarget.style.removeProperty('--scene-x')
-    event.currentTarget.style.removeProperty('--scene-y')
-  }
-
-  function moveScene(event: PointerEvent<HTMLElement>) {
-    if (paused || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return
-    const bounds = event.currentTarget.getBoundingClientRect()
-    event.currentTarget.style.setProperty(
-      '--scene-x',
-      ((event.clientX - bounds.left - bounds.width / 2) / bounds.width) * -12 + 'px',
-    )
-    event.currentTarget.style.setProperty(
-      '--scene-y',
-      ((event.clientY - bounds.top - bounds.height / 2) / bounds.height) * -8 + 'px',
-    )
-  }
+  const { heroProps, paused, reducedMotion, togglePause } = useSceneMotion()
 
   return (
     <>
@@ -61,12 +34,7 @@ export default function App() {
         </header>
 
         <main id="main">
-          <section
-            className="hero"
-            aria-labelledby="hero-title"
-            onPointerMove={moveScene}
-            onPointerLeave={resetScene}
-          >
+          <section className="hero" aria-labelledby="hero-title" {...heroProps}>
             <div className="scene" id="scene">
               <img
                 className="scene-image"
@@ -130,32 +98,33 @@ export default function App() {
               <a className="scroll-cue" href="#family">
                 <span aria-hidden="true">↓</span> A little more about us
               </a>
-              <div className="scene-controls" role="group" aria-label="Scene settings">
-                <button
-                  type="button"
-                  id="time-toggle"
-                  aria-pressed={night}
-                  onClick={() => setNight(!night)}
-                >
-                  <span aria-hidden="true">{night ? '☾' : '☀'}</span>{' '}
-                  <span id="time-label">{night ? 'Blue hour' : 'Golden hour'}</span>
-                </button>
-                <span className="control-divider" aria-hidden="true"></span>
-                <button
-                  type="button"
-                  id="motion-toggle"
-                  aria-pressed={paused}
-                  disabled={reducedMotion}
-                  onClick={() => setManuallyPaused(!manuallyPaused)}
-                >
-                  <span id="motion-symbol" aria-hidden="true">
-                    {paused ? '▷' : 'Ⅱ'}
-                  </span>
-                  <span id="motion-label">
-                    {reducedMotion ? 'Reduced motion' : paused ? 'Resume motion' : 'Pause motion'}
-                  </span>
-                </button>
-              </div>
+              {reducedMotion !== null && (
+                <div className="scene-controls" role="group" aria-label="Scene settings">
+                  <button
+                    type="button"
+                    id="time-toggle"
+                    aria-pressed={night}
+                    onClick={() => setNight(!night)}
+                  >
+                    <span aria-hidden="true">{night ? '☾' : '☀'}</span>{' '}
+                    <span id="time-label">Blue hour</span>
+                  </button>
+                  <span className="control-divider" aria-hidden="true"></span>
+                  <button
+                    type="button"
+                    id="motion-toggle"
+                    disabled={reducedMotion}
+                    onClick={togglePause}
+                  >
+                    <span id="motion-symbol" aria-hidden="true">
+                      {paused ? '▷' : 'Ⅱ'}
+                    </span>
+                    <span id="motion-label">
+                      {reducedMotion ? 'Reduced motion' : paused ? 'Resume motion' : 'Pause motion'}
+                    </span>
+                  </button>
+                </div>
+              )}
             </div>
           </section>
 
