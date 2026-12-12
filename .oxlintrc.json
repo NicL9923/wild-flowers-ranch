@@ -9,7 +9,7 @@
     "node": true,
     "es2026": true
   },
-  "ignorePatterns": ["dist", "node_modules", "design", ".agents/tools"],
+  "ignorePatterns": ["dist", "coverage", "test-results", "node_modules", "design", ".agents/tools"],
   "options": {
     "typeAware": true,
     "denyWarnings": true,

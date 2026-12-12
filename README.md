@@ -1,50 +1,37 @@
 # Wild Flowers Ranch
 
-Golden Hour is the family landing page for Kim, Isa, Maya, and Nicolas. It has a
-sunset wildflower prairie, a glowing ranch house, a campfire, and a small family
-section. Nicolas selected this direction from the initial concept gallery.
+Golden Hour is the family landing page for Kim, Isa, Maya, and Nicolas. The build
+renders the prairie, ranch house, campfire, and family section as static HTML.
+React adds blue hour and motion controls when JavaScript is available.
 
 ## Development
+
+Use the Node.js version in [.node-version](.node-version). The supported range is
+in [package.json](package.json). Run these commands from the repository root.
 
 ```bash
 npm ci
 npm run dev
 ```
 
-Open `http://localhost:5173/`.
+Open [the development site](http://localhost:5173/). To check a release locally,
+run both commands below. The browser suite needs Google Chrome installed.
 
 ```bash
-npm run build
-npm test
-npm run lint
-npm run format:check
-npm run preview
+npm run verify
+npm run test:browser
 ```
 
-Use Node.js 26.13 or newer within the Node 26 LTS line. The engine floor tracks the
-tested LTS baseline. The site uses React 19, TypeScript 7 for type checking, and
-Vite 8. Run `npm run typecheck` (tsrs) and `npm run lint` (Oxlint with type-aware rules
-backed by tsrs). CSS custom properties own the
-palette and layout. Scene controls switch between golden and blue hour, pause
-motion, and honor the system's reduced-motion preference.
+The first command checks formatting, lint, tests, types, and the production build.
+The second starts Wrangler locally on port 8799, exercises the built site and
+branded 404, and saves screenshots in `test-results/`. Rebuild after source changes.
+See [repository tools](.agents/tools/README.md) for narrower checks.
 
-## Hosting
+## Hosting and artwork
 
-Cloudflare Workers Static Assets serves the production `dist/` directory. The
-configuration is in `wrangler.jsonc`. Pull requests run the quality checks; pushes
-to `main` deploy through GitHub Actions. See [hosting notes](docs/hosting.md).
+Cloudflare Workers Static Assets serves `dist/`. See [hosting notes](docs/hosting.md)
+for domain checks, deployment, and rollback.
 
-## Files
-
-- `src/App.tsx`: production page and scene interactions.
-- `src/index.css`: Golden Hour styles and responsive layout.
-- `public/images/`: production scene and ranch mark.
-- `public/404.html`: missing-page response.
-- `src/test/App.test.tsx`: family content and scene-control tests.
-- `.agents/tools/check-landing.js`: browser validation and screenshots.
-- `design/concepts/`: archived HTML concept gallery and its artwork.
-- `design/legacy-react/`: archived tree prototype.
-
-Design archives are excluded from production output, linting, and TypeScript.
-[Image prompts and provenance](docs/landing-image-prompts.json) document the original
-artwork. The generated ranch scene is an imagined setting.
+[Image prompts and provenance](docs/landing-image-prompts.json) document the
+imagined ranch scene. The original prototypes in `design/` are archived and
+excluded from production builds.

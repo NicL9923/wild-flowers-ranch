@@ -1,11 +1,8 @@
 :root {
   color-scheme: dark;
   --pine: #10271f;
-  --pine-deep: #0c1d17;
   --cream: #f5eedf;
   --gold: #dab783;
-  --copper: #c57f55;
-  --muted: #b9bdb0;
   --line: #f5eedf24;
   --serif: 'Cormorant Garamond', Georgia, serif;
   --sans: 'DM Sans', sans-serif;
@@ -56,7 +53,6 @@ h2,
 h3 {
   margin: 0;
 }
-.sr-only,
 .skip-link:not(:focus) {
   position: absolute;
   width: 1px;
@@ -142,12 +138,12 @@ h3 {
 }
 .hero {
   position: relative;
-  min-height: 740px;
-  height: min(900px, 100svh);
+  min-height: clamp(740px, 100svh, 900px);
+  flex-direction: column;
+  overflow-wrap: anywhere;
   isolation: isolate;
   overflow: hidden;
   display: flex;
-  align-items: center;
 }
 .scene {
   position: absolute;
@@ -175,7 +171,8 @@ h3 {
     linear-gradient(0deg, #0e211be0 0%, transparent 26%, #15201826 78%, #11251d8c);
 }
 .hero-copy {
-  padding: 112px 0 120px;
+  padding: max(112px, 6em) 0 37px;
+  margin-block: auto;
   margin-left: 8%;
   width: 600px;
   max-width: 60%;
@@ -256,10 +253,8 @@ h1 em {
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  position: absolute;
-  bottom: 35px;
-  left: 5.2%;
-  right: 5.2%;
+  margin: 0 5.2% 35px;
+  flex-wrap: wrap;
   z-index: 3;
 }
 .scroll-cue {
@@ -292,7 +287,7 @@ h1 em {
   border: 0;
   background: transparent;
   padding: 11px 12px;
-  min-height: 42px;
+  min-height: 44px;
   font-size: 10px;
   display: flex;
   align-items: center;
@@ -326,6 +321,7 @@ h1 em {
   filter: brightness(0.63) saturate(0.7) hue-rotate(12deg);
 }
 .stars {
+  mask-image: linear-gradient(90deg, #0004 56%, black 75%);
   position: absolute;
   inset: 9% 0 48%;
   opacity: 0;
@@ -414,7 +410,8 @@ h2 em {
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 2.5em), 1fr));
+  font-size: 25px;
   gap: 24px;
 }
 .family-members li {
@@ -436,7 +433,7 @@ h2 em {
 }
 .family-members h3 {
   font-family: var(--serif);
-  font-size: 25px;
+  font-size: inherit;
   font-weight: 400;
 }
 .flower-isa {
@@ -499,6 +496,11 @@ h2 em {
   .header-motto {
     display: none;
   }
+  .scene-shade {
+    background:
+      linear-gradient(90deg, #101d19c9, #17221a96 53%, transparent 85%),
+      linear-gradient(0deg, #0e211be0, transparent 26%, #15201826 78%, #11251d8c);
+  }
   .hero-copy {
     margin-left: 6%;
   }
@@ -518,10 +520,8 @@ h2 em {
   }
 }
 @media (max-width: 760px) {
-  html {
-    scroll-padding-top: 24px;
-  }
   .site-header {
+    overflow-wrap: anywhere;
     padding: 20px 6%;
     gap: 15px;
   }
@@ -547,16 +547,14 @@ h2 em {
     display: none !important;
   }
   .hero {
-    min-height: 820px;
-    height: 100svh;
-    max-height: 940px;
-    align-items: start;
+    min-height: clamp(820px, 100svh, 940px);
   }
   .hero-copy {
     margin-left: 7%;
     max-width: 86%;
     width: 100%;
-    padding: 125px 0 0;
+    margin-block: 0 auto;
+    padding: max(125px, 6.5em) 0 32px;
   }
   h1 {
     font-size: clamp(64px, 10.4vw, 83px);
@@ -579,16 +577,24 @@ h2 em {
     font-size: 17px;
     margin-top: 19px;
   }
+  .stars {
+    mask-image: linear-gradient(black, #0004 25%);
+  }
   .scene-image {
     object-position: 68% 50%;
   }
   .scene-shade {
-    background: linear-gradient(180deg, #0f211b9c, #1420179c 31%, #14201728 60%, #10271fd9 100%);
+    background: linear-gradient(
+      180deg,
+      #0f211b9c,
+      #142017a8 31%,
+      #142017ad 44%,
+      #14201728 61%,
+      #10271fd9 100%
+    );
   }
   .hero-bottom {
-    left: 7%;
-    right: 7%;
-    bottom: 24px;
+    margin: 0 7% 24px;
   }
   .scroll-cue {
     font-size: 0;
@@ -609,15 +615,13 @@ h2 em {
     font-size: 39px;
   }
   .family-members {
+    font-size: 24px;
     gap: 10px;
   }
   .flower-medallion {
     width: 69px;
     height: 85px;
     padding: 8px 4px 3px;
-  }
-  .family-members h3 {
-    font-size: 24px;
   }
   .site-footer {
     padding: 23px 7%;
@@ -665,6 +669,7 @@ h2 em {
     animation: none !important;
     transition: none !important;
   }
+  .family-link:hover,
   .scene-image {
     transform: none !important;
   }
